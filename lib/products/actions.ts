@@ -275,9 +275,15 @@ export async function setProductTrending(
   return patchProduct(id, { trending });
 }
 
+type ProductPatch = {
+  status?: ProductStatus;
+  featured?: boolean;
+  trending?: boolean;
+};
+
 async function patchProduct(
   id: string,
-  patch: Record<string, unknown>,
+  patch: ProductPatch,
 ): Promise<ActionResult> {
   const admin = await getCurrentAdmin();
   if (!admin) return { ok: false, error: "Not authorized." };
