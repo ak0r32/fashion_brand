@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ui/product-card";
-import { fashionItems } from "@/lib/mock-data";
+import { getBudgetProducts } from "@/lib/products/queries";
 
 const budgetRoutes = [
   { slug: "under-299", label: "Under ₹299", cap: 299 },
@@ -21,7 +21,7 @@ export default async function BudgetPage({ params }: { params: Promise<{ priceSl
     notFound();
   }
 
-  const filteredItems = fashionItems.filter((item) => item.price < selectedRoute.cap);
+  const filteredItems = await getBudgetProducts(selectedRoute.cap);
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">

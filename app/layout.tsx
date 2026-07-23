@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
@@ -42,11 +40,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#f8f5ef] text-black">
-        <div className="min-h-screen">
-          <SiteHeader />
-          <div className="min-h-[calc(100vh-114px)]">{children}</div>
-          <SiteFooter />
-        </div>
+        <div className="min-h-screen">{children}</div>
       </body>
     </html>
   );

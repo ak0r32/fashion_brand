@@ -3,17 +3,19 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProductCard } from "@/components/ui/product-card";
 import { LookCard } from "@/components/ui/look-card";
+import { budgetCategories, categoryCards, looks } from "@/lib/mock-data";
 import {
-  budgetCategories,
-  categoryCards,
-  fashionItems,
-  featuredItems,
-  looks,
-  trendingItems,
-} from "@/lib/mock-data";
+  getFeaturedProducts,
+  getTrendingProducts,
+} from "@/lib/products/queries";
 import { formatPrice, siteConfig } from "@/lib/site-config";
 
-export default function Home() {
+export default async function Home() {
+  const [trendingItems, featuredItems] = await Promise.all([
+    getTrendingProducts(6),
+    getFeaturedProducts(6),
+  ]);
+
   return (
     <main className="bg-[#f8f5ef] text-black">
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-14">

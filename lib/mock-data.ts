@@ -5,7 +5,8 @@ export type Category =
   | "Streetwear"
   | "Formal"
   | "Traditional"
-  | "Accessories";
+  | "Accessories"
+  | "Other";
 
 export type Gender = "Men" | "Women" | "Unisex";
 

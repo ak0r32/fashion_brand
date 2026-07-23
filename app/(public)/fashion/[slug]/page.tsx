@@ -4,16 +4,12 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { ShareStyleButtons } from "@/components/share-style-buttons";
 import { ProductCard } from "@/components/ui/product-card";
-import { fashionItems } from "@/lib/mock-data";
+import { getProductBySlug, getRelatedProducts } from "@/lib/products/queries";
 import { formatPrice } from "@/lib/site-config";
-
-export function generateStaticParams() {
-  return fashionItems.map((item) => ({ slug: item.slug }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const product = fashionItems.find((item) => item.slug === slug);
+  const product = await getProductBySlug(slug);
 
   return {
     title: `STYLELITE — ${product?.name ?? "Fashion"}`,
@@ -23,15 +19,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function FashionDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = fashionItems.find((item) => item.slug === slug);
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     notFound();
   }
 
-  const related = fashionItems
-    .filter((item) => item.slug !== product.slug && item.category === product.category)
-    .slice(0, 3);
+  const related = await getRelatedProducts(product.slug, product.category, 3);
 
   const estimatedLookPrice = product.price + 450 + 699;
 
