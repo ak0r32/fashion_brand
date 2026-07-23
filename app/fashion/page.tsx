@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/ui/product-card";
-import { fashionItems } from "@/lib/mock-data";
+import { getPublishedProducts } from "@/lib/products/queries";
 
-const categoryOptions = ["All", "Casual", "Streetwear", "Formal", "Traditional", "Accessories"];
+const categoryOptions = ["All", "Casual", "Streetwear", "Formal", "Traditional", "Accessories", "Other"];
 const genderOptions = ["All", "Men", "Women", "Unisex"];
 const priceOptions = ["All", "Under ₹299", "Under ₹499", "Under ₹999", "Under ₹1499"];
 
@@ -27,11 +27,14 @@ export default async function FashionPage({ searchParams }: FashionPageProps) {
   const priceFilter = String(params.price ?? "All");
   const priceCap = getPriceCap(priceFilter.toLowerCase().replace(/\s+/g, "-"));
 
+  const fashionItems = await getPublishedProducts();
+
   let filteredItems = fashionItems.filter((item) => {
     const matchesSearch =
       !search ||
       item.name.toLowerCase().includes(search) ||
       item.category.toLowerCase().includes(search) ||
+      item.description.toLowerCase().includes(search) ||
       item.tags.join(" ").toLowerCase().includes(search);
 
     const matchesCategory = category === "All" || item.category === category;
@@ -41,11 +44,12 @@ export default async function FashionPage({ searchParams }: FashionPageProps) {
     return matchesSearch && matchesCategory && matchesGender && matchesPrice;
   });
 
+  // `fashionItems` already arrives newest-first from the database.
   filteredItems = [...filteredItems].sort((a, b) => {
     if (sort === "low-high") return a.price - b.price;
     if (sort === "high-low") return b.price - a.price;
-    if (sort === "newest") return Number(b.id) - Number(a.id);
-    return Number(b.trending) - Number(a.trending);
+    if (sort === "newest") return 0;
+    return Number(b.featured) - Number(a.featured);
   });
 
   return (
